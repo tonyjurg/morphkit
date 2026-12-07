@@ -65,7 +65,7 @@ export MORPHKIT_RETRY_DELAY=1.5
 
 The standard set of tools ([Python documentation](https://www.python.org/doc/), tech sites like [stackoverflow](https://stackoverflow.com/), and Python syntax checkers like [Pythonium](https://pythonium.net/linter)) were used to create this package. Furthermore, for the creation of a subset of features, also the [Anaconda Assistant](https://www.anaconda.com/capability/anaconda-assistant) (using [OpenAI](https://openai.com/) as backend) and [GitHub Copilot](https://github.com/features/copilot) in Visual Studio were used to debug and/or optimize parts of the code. Where specified, [OpenAI Codex](https://chatgpt.com/codex) was used to create PRs. 
 
-Curently the ropo is actively maintained with assistance from OpenAI Codex. # Responsible disclosure / AI-assisted development. AI-assisted changes are subject to review and testing by the repository maintainer. Scholarly interpretation, methodological choices, design decisions, and final responsibility for the code remain with the human author.
+Curently the ropo is actively maintained with assistance from OpenAI Codex. AI-assisted changes are subject to review and testing by the repository maintainer. Scholarly interpretation, methodological choices, design decisions, and final responsibility for the code remain with the human author.
 
 ## License
 
