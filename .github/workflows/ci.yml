@@ -39,12 +39,32 @@ jobs:
       - name: Verify version metadata
         run: |
           python - <<'PY'
+          from email.parser import BytesParser
           from pathlib import Path
-          namespace = {}
-          exec(Path("morphkit/_version.py").read_text(encoding="utf-8"), namespace)
-          version = namespace["__version__"]
-          pyproject = Path("pyproject.toml").read_text(encoding="utf-8")
-          assert "morphkit._version.__version__" in pyproject
-          assert version == "1.0.0"
-          print(f"Verified Morphkit version {version}")
+          from runpy import run_path
+          from zipfile import ZipFile
+
+          from packaging.version import Version
+
+          expected = Version(run_path("morphkit/_version.py")["__version__"])
+          wheels = sorted(Path("dist").glob("morphkit-*.whl"))
+          if len(wheels) != 1:
+              raise SystemExit(f"Expected one Morphkit wheel in dist/, found {len(wheels)}")
+
+          with ZipFile(wheels[0]) as wheel:
+              metadata_files = [
+                  name for name in wheel.namelist() if name.endswith(".dist-info/METADATA")
+              ]
+              if len(metadata_files) != 1:
+                  raise SystemExit(f"Expected one METADATA file in {wheels[0].name}")
+              metadata = BytesParser().parsebytes(wheel.read(metadata_files[0]))
+
+          versions = metadata.get_all("Version", [])
+          if len(versions) != 1:
+              raise SystemExit(f"Expected one Version field in {wheels[0].name}")
+          if Version(versions[0]) != expected:
+              raise SystemExit(
+                  f"{wheels[0].name} has version {versions[0]}, expected {expected}"
+              )
+          print(f"Verified Morphkit wheel version {expected}")
           PY
